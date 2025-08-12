@@ -53,10 +53,30 @@ Run the repository and complete the following:
 
 What is the purpose of the `chunk_overlap` parameter when using `RecursiveCharacterTextSplitter` to prepare documents for RAG, and what trade-offs arise as you increase or decrease its value?
 
+##### ✅ Answer
+
+The `chunk_overlap` parameter in `RecursiveCharacterTextSplitter` controls how many characters from the end of one chunk are repeated at the start of the next when splitting text for Retrieval-Augmented Generation (RAG). Its purpose is to preserve context across chunk boundaries so that important information spanning two chunks isn’t lost during retrieval. 
+
+Increasing `chunk_overla`p improves contextual continuity and can boost retrieval quality, especially when concepts or sentences cross chunk limits, but it also increases storage size, processing time, and potential redundancy in embeddings. Decreasing it reduces these costs and speeds up processing, but risks fragmenting context and lowering answer accuracy if critical information falls at chunk edges.
+
 #### ❓ Question:
 
 Your retriever is configured with `search_kwargs={"k": 5}`. How would adjusting `k` likely affect RAGAS metrics such as Context Precision and Context Recall in practice, and why?
 
+##### ✅ Answer
+
+In a retriever configured with `search_kwargs={"k": 5}`, the `k` value determines how many top-ranked chunks are returned for each query, directly impacting RAGAS metrics like Context Precision and Context Recall. Increasing `k` generally raises Context Recall because the model has more retrieved chunks to potentially include all relevant information, but it can lower Context Precision if the extra chunks contain more irrelevant or noisy content. 
+
+Conversely, decreasing `k` may boost Context Precision by focusing on fewer, higher-confidence chunks, but it risks reducing Context Recall if important context is missed. The optimal `k` balances these trade-offs, depending on whether completeness or accuracy is more critical for the use case.
+
 #### ❓ Question:
 
 Compare the `agent` and `agent_helpful` assistants defined in `langgraph.json`. Where does the helpfulness evaluator fit in the graph, and under what condition should execution route back to the agent vs. terminate?
+
+##### ✅ Answer
+
+The helpfulness evaluator (`helpfulness_node`) is positioned after the agent completes its response (when no more tool calls are needed). It acts as a post-processing quality gate that:
+
+1. Evaluates the final response against the initial query
+2. Uses a separate model (gpt-4.1-mini) to determine if the response is "extremely helpful"
+3. Returns a binary decision: 'Y' (helpful) or 'N' (not helpful)
