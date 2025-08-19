@@ -87,9 +87,19 @@ Do this by creating a Simple Agent that can make API calls to the 🤖Agent Node
 
 What are the core components of an `AgentCard`?
 
+#### ✅ Answer to Question #1:
+
+AgentCards are like a "business card" for agents: they advertise their own capabilities so other agents can decide which remote agent is best suited to the tasks they need completed. 
+
+They usually include the agent name, description, URL, what I/O accepts (text, image, media...), its skills (tools the agent can access to) and capabilities (push notifications, streaming...).
+
 ### ❓ Question #2:
 
 Why is A2A (and other such protocols) important in your own words?
+
+#### ✅ Answer to Question #2:
+
+The A2A protocol enables diverse software agents to securely communicate, collaborate, and solve complex problems together, without the need to expose internal details. 
 
 ### 🚧 Advanced Build:
 
